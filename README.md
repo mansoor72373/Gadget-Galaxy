@@ -1,10 +1,10 @@
 # Gadget Galaxy
 
-Gadget Galaxy is being organized as a full-stack ecommerce application. The frontend follows the feature and shared-code layout used by the linked `fullstack-ts-starter`; the API is a NestJS application with feature modules.
+Gadget Galaxy is an ecommerce storefront and operations workspace for discovering devices, managing the catalog, and following customer orders. It is built with a React and TypeScript frontend and a NestJS API backed by PostgreSQL.
 
-## Instructions for every code change
+## Project conventions
 
-The local `AGENTS.md` files contain coding-agent instructions and are intentionally excluded from GitHub. The public implementation guides are [Frontend](docs/roles/frontend.md) and [Backend](docs/roles/backend.md). The rules below summarize the shared implementation standard.
+See the [Frontend implementation guide](docs/roles/frontend.md) and [Backend implementation guide](docs/roles/backend.md) for architecture and contribution details. The shared conventions are summarized below.
 
 1. Keep components small and focused. A page coordinates a feature; it should not contain every form field, card, filter, and interaction. Extract meaningful child components when a component handles multiple UI responsibilities or becomes difficult to scan.
 2. Reuse common UI. Before building a button, input, search field, select, modal, empty state, notification, or product card, check `frontend/src/components/common`. Extend a shared component through clear props when that keeps it useful across features. Do not duplicate nearly identical controls or styles across pages.
