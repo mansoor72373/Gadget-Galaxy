@@ -1,0 +1,12 @@
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { managementApi, ProductInput, ManagedOrder } from '../api/management-api';
+import { getApiErrorMessage } from '../../utils/api-error';
+import { authApi } from '../api/auth-api';
+const wrap = async <T>(task: () => Promise<T>, reject: (message: string) => unknown): Promise<T> => { try { return await task(); } catch (error) { throw reject(getApiErrorMessage(error)); } };
+export const loadManagement = createAsyncThunk('management/load', async (_, { rejectWithValue }) => wrap(async () => Promise.all([managementApi.products(), managementApi.categories(), managementApi.orders()]), rejectWithValue));
+export const saveManagedProduct = createAsyncThunk('management/saveProduct', async (input: { product: ProductInput; id?: number }, { rejectWithValue }) => wrap(() => managementApi.saveProduct(input.product, input.id), rejectWithValue));
+export const deleteManagedProduct = createAsyncThunk('management/deleteProduct', async (id: number, { rejectWithValue }) => wrap(async () => { await managementApi.removeProduct(id); return id; }, rejectWithValue));
+export const addManagedCategory = createAsyncThunk('management/addCategory', async (input: { name: string; description: string }, { rejectWithValue }) => wrap(() => managementApi.createCategory(input), rejectWithValue));
+export const removeManagedCategory = createAsyncThunk('management/removeCategory', async (id: number, { rejectWithValue }) => wrap(async () => { await managementApi.removeCategory(id); return id; }, rejectWithValue));
+export const changeOrderStatus = createAsyncThunk('management/changeOrder', async (input: { id: number; status: ManagedOrder['status'] }, { rejectWithValue }) => wrap(() => managementApi.updateOrder(input.id, input.status), rejectWithValue));
+export const addManagerAccount = createAsyncThunk('management/addManager', async (input: { displayName: string; email: string }, { rejectWithValue }) => wrap(() => authApi.inviteManager(input.displayName, input.email), rejectWithValue));

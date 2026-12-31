@@ -1,0 +1,6 @@
+import React from 'react';
+import type { ManagedProduct } from '../../../store/api/management-api';
+export default function ProductList({ products, onEdit, onDelete }: { products: ManagedProduct[]; onEdit: (product: ManagedProduct) => void; onDelete: (id: number) => void }) {
+  if (!products.length) return <p className="rounded-2xl border border-white/10 p-8 text-center text-sm text-slate-400">No products yet. Add the first product to publish it to the storefront.</p>;
+  return <div className="grid gap-3">{products.map((product) => <article key={product.id} className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:flex-row sm:items-center"><img src={product.image} alt="" className="h-20 w-20 rounded-xl bg-white/5 object-cover" /><div className="min-w-0 flex-1"><h3 className="font-semibold text-white">{product.name}</h3><p className="mt-1 text-xs text-slate-400">{product.brand} · ${Number(product.price).toFixed(2)} · {product.stockQuantity} in stock</p></div><div className="flex gap-2"><button onClick={() => onEdit(product)} className="rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200">Edit</button><button onClick={() => onDelete(product.id)} className="rounded-lg border border-rose-300/20 px-3 py-2 text-xs font-semibold text-rose-200">Delete</button></div></article>)}</div>;
+}

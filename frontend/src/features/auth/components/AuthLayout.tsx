@@ -1,0 +1,16 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import BrandLogo from '../../../components/common/BrandLogo';
+interface Props { eyebrow: string; title: string; description: string; children: React.ReactNode; footer: React.ReactNode; mode?: 'customer' | 'staff' }
+export default function AuthLayout({ eyebrow, title, description, children, footer, mode = 'customer' }: Props) {
+  return <main className="relative isolate flex min-h-[calc(100vh-9rem)] items-center justify-center overflow-hidden bg-[#080d18] px-4 py-10 text-white sm:px-6 lg:px-8"><div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_18%_18%,rgba(32,121,189,.17),transparent_35%),radial-gradient(ellipse_at_90%_80%,rgba(6,182,212,.13),transparent_34%)]" />
+    <div className="grid w-full max-w-5xl min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#101827]/90 shadow-2xl shadow-black/30 sm:rounded-[2rem] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <aside className="relative hidden min-h-[620px] flex-col justify-between overflow-hidden border-r border-white/10 bg-gradient-to-br from-[#12253b] via-[#101b2e] to-[#0b1220] p-10 lg:flex"><div aria-hidden="true" className="absolute -right-20 top-28 h-72 w-72 rounded-full border border-cyan-200/10" /><div aria-hidden="true" className="absolute -right-10 top-38 h-52 w-52 rounded-full border border-cyan-200/10" />
+        <Link to="/" className="relative flex w-fit" aria-label="Gadget Galaxy home"><BrandLogo size="lg" showName /></Link>
+        <div className="relative max-w-sm"><p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">{mode === 'staff' ? 'Staff access' : 'Good tech. Better choices.'}</p><h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight">{mode === 'staff' ? 'Your store, in good hands.' : 'Make room for your next favorite.'}</h2><p className="mt-4 text-sm leading-6 text-slate-400">{mode === 'staff' ? 'Manage products, categories, and customer orders from one clear workspace.' : 'Keep your favorite finds close and make checkout simple.'}</p><div className="mt-8 flex flex-wrap gap-2">{(mode === 'staff' ? ['Product tools', 'Order updates', 'Team access'] : ['Curated devices', 'Saved favorites', 'Order updates']).map((label) => <span key={label} className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-300">{label}</span>)}</div></div>
+        <p className="relative text-xs text-slate-500">Thoughtfully picked tech for everyday life.</p>
+      </aside>
+      <section className="flex min-w-0 items-center p-5 sm:p-10 lg:p-12"><div className="mx-auto w-full max-w-md"><Link to="/" aria-label="Gadget Galaxy home" className="flex w-fit lg:hidden"><BrandLogo size="sm" showName /></Link><p className="mt-6 text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300 sm:mt-7">{eyebrow}</p><h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1><p className="mt-3 text-sm leading-6 text-slate-400">{description}</p><div className="mt-6 sm:mt-8">{children}</div><div className="mt-6 border-t border-white/[0.08] pt-5 sm:mt-7">{footer}</div></div></section>
+    </div>
+  </main>;
+}

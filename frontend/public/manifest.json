@@ -1,0 +1,12 @@
+{
+  "short_name": "Gadget Galaxy",
+  "name": "Gadget Galaxy",
+  "icons": [
+    { "src": "brand/gadget-galaxy-icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "brand/gadget-galaxy-icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#080d18",
+  "background_color": "#080d18"
+}
